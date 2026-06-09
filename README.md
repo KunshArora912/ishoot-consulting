@@ -6,6 +6,12 @@ and zero runtime dependency on Wix. All imagery was migrated from the original s
 
 Olympic-style rifle coaching — the personal brand of two-time Olympian **Jayme Shipley**.
 
+> **🔴 Live feedback draft:** https://kunsharora912.github.io/ishoot-consulting/
+> Hosted on GitHub Pages. Every push to `main` auto-rebuilds and redeploys
+> (`.github/workflows/deploy.yml`). The deploy serves under the `/ishoot-consulting/`
+> subpath via the `PAGES_BASE` env var — when moving to the real domain at root,
+> remove `PAGES_BASE` from the workflow (the base then defaults to `/`).
+
 ---
 
 ## Quick start
