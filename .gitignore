@@ -1,0 +1,15 @@
+# build output
+dist/
+# dependencies
+node_modules/
+# generated types
+.astro/
+# environment
+.env
+.env.production
+# verification artifacts
+screenshots/
+# macOS / editors
+.DS_Store
+*.log
+npm-debug.log*

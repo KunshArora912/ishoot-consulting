@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { disclaimer, site } from '../data/site.js';
+---
+
+<Layout title="Accessibility & Disclaimer" description="iShoot Consulting accessibility statement and disclaimer." noindex={true}>
+  <section class="page-hero">
+    <div class="container narrow">
+      <p class="eyebrow">Accessibility</p>
+      <h1>Disclaimer</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container narrow">
+      <div class="card legal">
+        <p>{disclaimer}</p>
+        <p class="legal-contact">Accessibility coordinator: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .legal { padding: clamp(1.8rem, 4vw, 2.6rem); }
+  .legal p { color: var(--text-muted); line-height: 1.8; }
+  .legal-contact { margin-top: 1.2rem; color: var(--text) !important; font-family: var(--font-display); }
+</style>

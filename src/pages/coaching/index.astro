@@ -1,0 +1,99 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services, pricing } from '../../data/site.js';
+---
+
+<Layout
+  title="Coaching"
+  description="In-person and online private coaching, group clinics, and competition support for Olympic-style rifle athletes of every level."
+>
+  <section class="page-hero">
+    <div class="container narrow">
+      <p class="eyebrow">What we offer</p>
+      <h1>Coaching for every stage of the journey</h1>
+      <p class="lead">
+        At iShoot Consulting we believe every journey is different, and requires its own unique
+        accommodations. Explore your options below — we look forward to speaking with you.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="svc-list">
+        {services.map((svc, i) => (
+          <article class={`svc-row ${i % 2 ? 'reverse' : ''} reveal`}>
+            <div class="svc-photo">
+              <img src={svc.image} alt={svc.title} width="720" height="540" loading="lazy" />
+            </div>
+            <div class="svc-text">
+              {svc.badge && <span class="pill pill-shot">{svc.badge}</span>}
+              <h2>{svc.title}</h2>
+              <p>{svc.body}</p>
+              <div class="svc-actions">
+                {svc.slug === 'online'
+                  ? <a href="/coaching/online" class="btn">How online sessions work</a>
+                  : <a href="/book" class="btn">Book this</a>}
+                <a href="/contact" class="btn btn-ghost">Ask a question</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section bg-surface">
+    <div class="container narrow center">
+      <p class="eyebrow">Lesson rates</p>
+      <h2>Simple, transparent pricing</h2>
+      <p class="lead">{pricing.note}</p>
+      <div class="price-grid">
+        {pricing.tiers.map((t) => (
+          <div class={`price-card ${t.featured ? 'featured' : ''}`}>
+            {t.featured && <span class="pill">Head coach</span>}
+            <h3>{t.name}</h3>
+            <p class="price"><span>{t.price}</span> / {t.unit}</p>
+            <a href="/book" class="btn btn-block">Book a Lesson</a>
+          </div>
+        ))}
+      </div>
+      <p class="text-muted price-foot">
+        Clinics and competition coaching are priced based on travel, duration, and number of
+        athletes. <a href="/contact">Contact us</a> for a custom quote.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>
+
+<style>
+  .svc-list { display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); }
+  .svc-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .svc-row.reverse .svc-photo { order: 2; }
+  .svc-photo img { width: 100%; border-radius: var(--radius-lg); border: 1px solid var(--line); aspect-ratio: 4 / 3; object-fit: cover; }
+  .svc-text h2 { margin: 0.6rem 0 0.8rem; }
+  .svc-text p { color: var(--text-muted); }
+  .svc-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.4rem; }
+
+  .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; text-align: left; }
+  .price-card {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+  }
+  .price-card.featured { border-color: var(--accent); box-shadow: var(--shadow-accent); }
+  .price-card h3 { margin: 0.7rem 0 0.3rem; }
+  .price { font-family: var(--font-display); margin-bottom: 1.3rem; color: var(--text-muted); }
+  .price span { font-size: 2.4rem; font-weight: 700; color: var(--text); }
+  .price-foot { margin-top: 1.8rem; }
+
+  @media (max-width: 760px) {
+    .svc-row, .svc-row.reverse { grid-template-columns: 1fr; }
+    .svc-row.reverse .svc-photo { order: 0; }
+  }
+</style>

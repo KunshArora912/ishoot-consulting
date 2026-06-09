@@ -1,0 +1,29 @@
+# Netlify / Cloudflare Pages redirects — map legacy Wix URLs to the new structure.
+# Keeps old bookmarks and search-engine links working after the migration.
+
+/services-9                /coaching                 301
+/online-coaching           /coaching/online          301
+/book-online               /book                     301
+/upcoming-events           /book                     301
+/new-athlete-info          /new-athlete              301
+/new-athlete-info-form     /new-athlete              301
+/copy-of-new-athlete-info-form    /new-athlete       301
+/copy-of-new-athlete-info-form-1  /new-athlete       301
+/info                      /new-athlete              301
+/copy-of-jayme-shipley-1   /about                    301
+/about-5                   /about                    301
+/members                   /                         301
+
+# Store category pages -> single store showcase
+/store-rifles              /store                    301
+/store-suits               /store                    301
+/store-suits-capapie       /store                    301
+/store-suits-hitex         /store                    301
+/store-sighting            /store                    301
+/store-ammo-testing        /store                    301
+/store-gear                /store                    301
+/store-accessories         /store                    301
+
+# Service detail pages -> programs
+/service-page/*            /coaching/programs        301
+/product-page/*            /store                    301

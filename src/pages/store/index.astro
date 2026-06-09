@@ -1,0 +1,111 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { storeCategories, suitBrands, site } from '../../data/site.js';
+
+const inquireSubject = (name) => encodeURIComponent(`Store inquiry: ${name}`);
+---
+
+<Layout
+  title="Equipment Store"
+  description="Walther and ANSCHÜTZ air rifles, custom shooting suits, ANSCHÜTZ sights, and TEC-HRO accessories — supplied and supported by Olympic coaches."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Pro shop</p>
+      <h1>Equipment of champions</h1>
+      <p class="lead narrow">
+        The same rifles, suits, sights, and accessories used by Olympic and World champions —
+        hand-picked and supported by coaches who compete with them. To order or ask a fitting
+        question, send an inquiry and we'll take care of you personally.
+      </p>
+      <p class="store-note">
+        <span class="reticle"></span> Online checkout is coming soon. For now, every item is
+        available by inquiry — the fastest way to get the right setup for your discipline.
+      </p>
+    </div>
+  </section>
+
+  <!-- BRAND STRIP -->
+  <section class="section-tight bg-surface brands">
+    <div class="container">
+      <p class="brands-label">Suit brands we fit</p>
+      <div class="brand-row">
+        {suitBrands.map((b) => (
+          <div class="brand-chip"><img src={b.image} alt={b.name} loading="lazy" height="40" /></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {storeCategories.map((cat) => (
+    <section class="section cat">
+      <div class="container">
+        <div class="cat-head reveal">
+          <h2>{cat.name}</h2>
+          <p class="text-muted">{cat.blurb}</p>
+        </div>
+        <div class="prod-grid">
+          {cat.products.map((p) => (
+            <article class="prod card reveal">
+              <div class="prod-img">
+                <img src={p.image} alt={p.name} width="400" height="300" loading="lazy" />
+                {p.badge && <span class="pill prod-badge">{p.badge}</span>}
+              </div>
+              <div class="prod-body">
+                <h3>{p.name}</h3>
+                {p.desc && <p class="prod-desc">{p.desc}</p>}
+                <div class="prod-foot">
+                  <span class={`prod-price ${p.inquire ? 'inquire' : ''}`}>{p.price}</span>
+                  <a class="prod-cta" href={`mailto:${site.email}?subject=${inquireSubject(p.name)}`}>
+                    {p.inquire ? 'Email to order' : 'Inquire →'}
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <CtaBand
+    heading="Need help choosing a setup?"
+    text="Tell us your discipline, level, and budget — we'll recommend the rifle, suit, and accessories that fit you, then get you a quote."
+    primaryLabel="Ask the coaches"
+    primaryHref="/contact"
+    secondaryLabel="See ShotAnalyzer"
+    secondaryHref="/shotanalyzer"
+  />
+</Layout>
+
+<style>
+  .store-note {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 999px; padding: 0.6rem 1.1rem;
+    font-size: 0.9rem; color: var(--text-muted); margin-top: 1.5rem;
+  }
+  .brands-label { text-align: center; font-family: var(--font-display); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 1.2rem; }
+  .brand-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .brand-chip { background: #fff; border-radius: 10px; padding: 0.7rem 1.2rem; display: flex; align-items: center; }
+  .brand-chip img { height: 36px; width: auto; }
+
+  .cat:nth-of-type(even) { background: var(--base); }
+  .cat-head { margin-bottom: 2rem; }
+  .cat-head h2 { margin: 0 0 0.4rem; }
+  .cat-head p { max-width: 60ch; margin: 0; }
+
+  .prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; }
+  .prod { display: flex; flex-direction: column; }
+  .prod-img { aspect-ratio: 4 / 3; background: #0f1422; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 0.5rem; }
+  .prod-img img { width: 100%; height: 100%; object-fit: contain; }
+  .prod-badge { position: absolute; top: 0.7rem; left: 0.7rem; }
+  .prod-body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+  .prod-body h3 { margin: 0; font-size: 1.05rem; }
+  .prod-desc { font-size: 0.85rem; color: var(--text-muted); margin: 0; flex: 1; }
+  .prod-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: auto; padding-top: 0.6rem; border-top: 1px solid var(--line-soft); }
+  .prod-price { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--text); }
+  .prod-price.inquire { font-size: 0.95rem; color: var(--text-muted); }
+  .prod-cta { font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; white-space: nowrap; }
+</style>

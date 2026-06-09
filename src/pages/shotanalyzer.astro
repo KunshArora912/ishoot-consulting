@@ -1,0 +1,129 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site.js';
+
+const features = [
+  { t: 'Evaluation & analysis', d: 'SCATT values synchronized in real time with the actual shot fired onto an electronic target — no more manual corrections. Built around the aiming process.' },
+  { t: 'Training & shooting games', d: 'Five games developed so shooters improve skills and have fun — concentrate on the perfect shot, or train under competition conditions.' },
+  { t: 'Online Competition System', d: 'OCS — no license needed. Subscribe and join real online competitions against other shooters.' },
+  { t: 'Unique shooter view', d: 'Projects the picture the shooter sees through the rear sight onto the screen — a feature in no other software.' },
+];
+
+const phases = [
+  { t: 'Approach', d: 'Should occur slowly and from the same direction — preferably from the top, in a small band.' },
+  { t: 'Aiming & shot', d: 'The hold area should be as small as possible; when the aiming picture is optimal, the shot is fired cleanly.' },
+  { t: 'Follow-through', d: 'Critical for an optimal hit — it prevents the pellet from being influenced by sudden or premature movement.' },
+];
+---
+
+<Layout
+  title="ShotAnalyzer"
+  description="iShoot Consulting is the exclusive USA vendor for ShotAnalyzer — evaluation and training software for rifle and pistol shooters. 7-day free trial."
+>
+  <section class="page-hero sa-hero">
+    <div class="container sa-hero-inner">
+      <div>
+        <p class="eyebrow">Exclusive USA vendor</p>
+        <h1>ShotAnalyzer</h1>
+        <p class="lead">
+          An evaluation and training program for coaches and shooters. ShotAnalyzer synchronizes
+          real-time SCATT values with the live shot and simulates the shooter's view — the image
+          seen through the rear sight, projected on screen. No other software does this.
+        </p>
+        <div class="sa-actions">
+          <a href={`mailto:${site.email}?subject=ShotAnalyzer%20free%20trial`} class="btn btn-lg">Get a 7-day free trial</a>
+          <span class="sa-price">$155</span>
+        </div>
+      </div>
+      <div class="sa-logo">
+        <img src="/images/shotanalyzer-logo.png" alt="ShotAnalyzer" width="320" height="190" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="center"><p class="eyebrow">What it does</p><h2>Three parts, one edge</h2></div>
+      <div class="grid grid-2 sa-features">
+        {features.map((f) => (
+          <div class="card sa-feature reveal">
+            <h3>{f.t}</h3>
+            <p class="text-muted">{f.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-surface">
+    <div class="container">
+      <div class="sa-analyze">
+        <div class="reveal">
+          <p class="eyebrow">Aiming analysis</p>
+          <h2>Break the shot into its three phases</h2>
+          <p class="text-muted">ShotAnalyzer divides every shot so you can see exactly where it's won or lost — speed (P1GS), approach angle (P1AW), and pendulum value (P1PW) all measured for you.</p>
+        </div>
+        <ol class="phase-list">
+          {phases.map((p, i) => (
+            <li class="reveal">
+              <span class="phase-num">{i + 1}</span>
+              <div><h3>{p.t}</h3><p>{p.d}</p></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="card sysreq reveal">
+        <h3>System requirements</h3>
+        <ul>
+          <li><strong>OS:</strong> Windows 7–10 (not currently available for Mac)</li>
+          <li><strong>SCATT:</strong> SCATT Professional / SCATT Expert (SCATT Basic not supported)</li>
+          <li><strong>Electronic targets:</strong> Meyton, Sius / Polytronic / SiusClub, Disag, Hering</li>
+          <li><strong>Use:</strong> Air rifle &amp; 50m smallbore (and pistol — shooter view not yet available for pistol)</li>
+        </ul>
+        <p class="sysreq-imgs">
+          <img src="/images/scatt-supported.png" alt="Supported SCATT devices" height="120" loading="lazy" />
+          <img src="/images/sius.jpg" alt="Sius electronic targets" height="120" loading="lazy" />
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="See your shot like never before"
+    text="Start your 7-day free trial of ShotAnalyzer, then subscribe to join online competitions."
+    primaryLabel="Request free trial"
+    primaryHref={`mailto:${site.email}?subject=ShotAnalyzer%20free%20trial`}
+    secondaryLabel="Browse the store"
+    secondaryHref="/store"
+  />
+</Layout>
+
+<style>
+  .sa-hero-inner { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 2.5rem; align-items: center; }
+  .sa-actions { display: flex; align-items: center; gap: 1.5rem; margin-top: 1.8rem; flex-wrap: wrap; }
+  .sa-price { font-family: var(--font-display); font-weight: 700; font-size: 1.8rem; color: var(--gold); }
+  .sa-logo { background: #fff; border-radius: var(--radius-lg); padding: 1.5rem; display: flex; justify-content: center; }
+  .sa-logo img { width: 100%; max-width: 280px; height: auto; }
+  .sa-features { margin-top: 2.5rem; }
+  .sa-feature { padding: 1.6rem; }
+  .sa-feature h3 { margin: 0 0 0.5rem; }
+  .sa-analyze { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+  .phase-list { list-style: none; display: grid; gap: 1rem; }
+  .phase-list li { display: flex; gap: 1rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem; }
+  .phase-num { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent-hover); font-family: var(--font-display); font-weight: 700; }
+  .phase-list h3 { margin: 0 0 0.2rem; font-size: 1.1rem; }
+  .phase-list p { margin: 0; color: var(--text-muted); font-size: 0.92rem; }
+  .sysreq { padding: 2rem; }
+  .sysreq ul { list-style: none; display: grid; gap: 0.6rem; margin: 1rem 0; }
+  .sysreq li { padding-left: 1.2rem; position: relative; color: var(--text-muted); }
+  .sysreq li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: var(--shot); }
+  .sysreq-imgs { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin: 1rem 0 0; }
+  .sysreq-imgs img { border-radius: 8px; }
+  @media (max-width: 760px) { .sa-hero-inner, .sa-analyze { grid-template-columns: 1fr; } .sa-logo { order: -1; max-width: 260px; } }
+</style>

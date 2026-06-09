@@ -1,0 +1,21 @@
+{
+  "name": "ishoot-consulting",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "iShoot Consulting — Olympic rifle coaching. Custom Astro rebuild.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/space-grotesk": "^5.2.10",
+    "astro": "^4.16.18"
+  },
+  "devDependencies": {
+    "playwright": "^1.60.0"
+  }
+}

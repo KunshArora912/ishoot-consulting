@@ -1,0 +1,250 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, stats, services, jaymeBio } from '../data/site.js';
+---
+
+<Layout
+  title="Olympic Rifle Coaching"
+  description="Train with a two-time Olympian. iShoot Consulting delivers elite online and in-person rifle coaching, clinics, and competition support for athletes from first lesson to national team."
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-media" aria-hidden="true">
+      <img src="/images/jayme-03.jpg" alt="" fetchpriority="high" width="1600" height="1200" />
+      <div class="hero-scrim"></div>
+    </div>
+    <div class="container hero-content">
+      <p class="eyebrow">Olympic-Style Rifle Coaching · {site.location}</p>
+      <h1>Train with an<br /><span class="grad">Olympic coach.</span></h1>
+      <p class="lead hero-lead">
+        From a first lesson to the national team, iShoot Consulting pairs you with
+        a two-time Olympian and a staff of champions — online or on the line.
+      </p>
+      <div class="hero-actions">
+        <a href="/book" class="btn btn-lg">Book a Lesson</a>
+        <a href="/coaching" class="btn btn-ghost btn-lg">Explore Coaching</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDIBILITY BAR -->
+  <section class="cred">
+    <div class="container">
+      <p class="cred-label">The results behind the coaching</p>
+      <ul class="cred-grid">
+        {stats.map((s) => (
+          <li>
+            <span class="cred-value">{s.value}</span>
+            <span class="cred-text">{s.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- VALUE PROP -->
+  <section class="section bg-gradient">
+    <div class="container value-wrap">
+      <div class="value-copy reveal">
+        <p class="eyebrow">Why iShoot</p>
+        <h2>Every journey is different. Your coaching should be too.</h2>
+        <p class="lead">
+          We strive to have the highest quality coaching staff and educational resources for
+          athletes in Olympic-style rifle — with experience ranging from NCAA competitors to
+          multiple-time Olympians. Whatever your level, we meet you there and push you higher.
+        </p>
+      </div>
+      <ul class="value-points">
+        <li class="reveal">
+          <span class="vp-num">01</span>
+          <h3>Make the team</h3>
+          <p>Earn a spot on an NCAA collegiate roster or the USA Shooting National Team with a clear, coached development plan.</p>
+        </li>
+        <li class="reveal">
+          <span class="vp-num">02</span>
+          <h3>Master the fundamentals</h3>
+          <p>Position, process, and shot execution evaluated every session — balance, tension, and consistency dialed in.</p>
+        </li>
+        <li class="reveal">
+          <span class="vp-num">03</span>
+          <h3>Compete with confidence</h3>
+          <p>On-site support at USA Shooting, CMP, NRA, and NCAA matches so you arrive prepared and shoot fearless.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">What we offer</p>
+          <h2>Four ways to train with us</h2>
+        </div>
+        <a href="/coaching" class="btn btn-ghost">All coaching options</a>
+      </div>
+      <div class="grid grid-4 service-grid">
+        {services.map((svc) => (
+          <a href={`/coaching${svc.slug === 'online' ? '/online' : ''}`} class="card service-card reveal">
+            <div class="service-img">
+              <img src={svc.image} alt={svc.title} width="600" height="450" loading="lazy" />
+              {svc.badge && <span class="pill pill-shot service-badge">{svc.badge}</span>}
+            </div>
+            <div class="service-body">
+              <h3>{svc.title}</h3>
+              <p class="text-muted">{svc.short}</p>
+              <span class="learn">Learn more →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- MEET JAYME -->
+  <section class="section bg-surface">
+    <div class="container jayme-wrap">
+      <div class="jayme-media reveal">
+        <img src="/images/jayme-05.jpg" alt="Jayme Shipley on the line" width="700" height="933" loading="lazy" />
+        <div class="jayme-badge">
+          <span class="reticle"></span>
+          <div>
+            <strong>2× Olympian</strong>
+            <span>USA Shooting · 1996 & 2000</span>
+          </div>
+        </div>
+      </div>
+      <div class="jayme-copy reveal">
+        <p class="eyebrow">Meet your coach</p>
+        <h2>{jaymeBio.name}</h2>
+        <p class="lead">{jaymeBio.body[0]}</p>
+        <p class="text-muted">{jaymeBio.body[1]}</p>
+        <div class="jayme-actions">
+          <a href="/about" class="btn">Jayme's full story</a>
+          <a href="/team" class="btn btn-ghost">Meet the team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Layout>
+
+<style>
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: clamp(560px, 88vh, 880px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-media { position: absolute; inset: 0; z-index: 0; }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 42%; }
+  .hero-scrim {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(11,15,26,0.96) 0%, rgba(11,15,26,0.78) 38%, rgba(11,15,26,0.30) 75%, rgba(11,15,26,0.55) 100%),
+      linear-gradient(0deg, var(--base) 2%, transparent 40%);
+  }
+  .hero-content { position: relative; z-index: 1; padding-top: var(--header-h); }
+  .hero h1 { margin-top: 0.4rem; }
+  .grad {
+    background: linear-gradient(100deg, var(--accent-hover), #9cc2ff 60%, var(--text));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-lead { max-width: 44ch; margin-top: 1.2rem; color: #cdd7e6; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+
+  /* CREDIBILITY */
+  .cred { background: var(--base); border-bottom: 1px solid var(--line); padding-block: 2.5rem; }
+  .cred-label {
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--text-dim); margin-bottom: 1.6rem;
+  }
+  .cred-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem 1rem;
+  }
+  .cred-grid li { text-align: center; }
+  .cred-value {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    color: var(--gold);
+    line-height: 1;
+  }
+  .cred-text { display: block; font-size: 0.85rem; color: var(--text-muted); margin-top: 0.4rem; }
+
+  /* VALUE PROP */
+  .value-wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .value-copy { position: sticky; top: calc(var(--header-h) + 2rem); }
+  .value-points { list-style: none; display: grid; gap: 1.25rem; }
+  .value-points li {
+    background: var(--surface-1);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    position: relative;
+  }
+  .vp-num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--accent-hover);
+    letter-spacing: 0.1em;
+  }
+  .value-points h3 { margin: 0.4rem 0 0.4rem; }
+  .value-points p { margin: 0; color: var(--text-muted); }
+
+  /* SECTION HEAD */
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+  .section-head h2 { margin: 0; }
+
+  /* SERVICES */
+  .service-card { display: flex; flex-direction: column; color: var(--text); }
+  .service-card:hover { color: var(--text); }
+  .service-img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+  .service-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
+  .service-card:hover .service-img img { transform: scale(1.06); }
+  .service-badge { position: absolute; top: 0.8rem; left: 0.8rem; }
+  .service-body { padding: 1.3rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+  .service-body h3 { margin: 0; font-size: 1.18rem; }
+  .service-body p { margin: 0; font-size: 0.92rem; flex: 1; }
+  .learn { font-family: var(--font-display); font-weight: 600; font-size: 0.9rem; color: var(--accent-hover); }
+
+  /* MEET JAYME */
+  .jayme-wrap { display: grid; grid-template-columns: 0.85fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .jayme-media { position: relative; }
+  .jayme-media img { width: 100%; border-radius: var(--radius-lg); border: 1px solid var(--line); object-fit: cover; aspect-ratio: 3 / 4; }
+  .jayme-badge {
+    position: absolute;
+    bottom: 1.2rem; left: -1rem;
+    display: flex; align-items: center; gap: 0.7rem;
+    background: var(--base);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.8rem 1.1rem;
+    box-shadow: var(--shadow);
+  }
+  .jayme-badge strong { display: block; font-family: var(--font-display); }
+  .jayme-badge span { font-size: 0.8rem; color: var(--text-muted); }
+  .jayme-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+
+  @media (max-width: 860px) {
+    .value-wrap { grid-template-columns: 1fr; }
+    .value-copy { position: static; }
+    .jayme-wrap { grid-template-columns: 1fr; }
+    .jayme-badge { left: 1rem; }
+    .cred-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

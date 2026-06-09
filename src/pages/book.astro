@@ -1,0 +1,109 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, pricing } from '../data/site.js';
+---
+
+<Layout
+  title="Book a Lesson"
+  description="Book an online or in-person rifle coaching session with iShoot Consulting. Lessons with Jayme are $150 / 90 minutes; $125 with other coaches."
+>
+  <section class="page-hero">
+    <div class="container narrow">
+      <p class="eyebrow">Book lessons &amp; clinics</p>
+      <h1>Let's get you on the calendar</h1>
+      <p class="lead">
+        Choose a time below to book an online or in-person session. New to iShoot Consulting?
+        Start with the <a href="/new-athlete">New Athlete Survey</a> so we can match you with the
+        right coach and plan.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container book-wrap">
+      <div class="book-main">
+        {site.calendlyReady ? (
+          <div class="scheduler card reveal">
+            {/* Calendly inline embed. Set site.calendlyUrl + calendlyReady=true. */}
+            <div class="calendly-inline-widget" data-url={site.calendlyUrl} style="min-width:320px;height:680px;"></div>
+            <p class="scheduler-help">
+              Trouble seeing the calendar? Email <a href={`mailto:${site.email}`}>{site.email}</a>
+              or call <a href={`tel:${site.phoneLink}`}>{site.phone}</a> and we'll book you in.
+            </p>
+          </div>
+        ) : (
+          <div class="scheduler card reveal book-panel">
+            <span class="reticle"></span>
+            <h2>Request your session</h2>
+            <p class="text-muted">
+              Tell us your preferred days and times and whether you'd like online or in-person
+              coaching. We'll confirm your spot and send everything you need to get started.
+            </p>
+            <div class="panel-actions">
+              <a href={`mailto:${site.email}?subject=${encodeURIComponent('Lesson booking request')}`} class="btn btn-lg">Email to book</a>
+              <a href={`tel:${site.phoneLink}`} class="btn btn-ghost btn-lg">Call {site.phone}</a>
+            </div>
+            <p class="panel-note">First time with us? Start with the <a href="/new-athlete">New Athlete Survey</a> and we'll take it from there.</p>
+          </div>
+        )}
+      </div>
+
+      <aside class="book-side">
+        <div class="card side-card reveal">
+          <h3>Lesson rates</h3>
+          <p class="text-muted policy">{pricing.note}</p>
+          <ul class="rate-list">
+            {pricing.tiers.map((t) => (
+              <li>
+                <div><strong>{t.name}</strong><span>{t.unit}</span></div>
+                <span class="rate">{t.price}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="card side-card reveal">
+          <h3>Booking a clinic or camp?</h3>
+          <p class="text-muted">Group clinics, training camps, and competition travel are arranged directly — pricing varies by travel, duration, and athletes.</p>
+          <a href="/coaching/programs" class="btn btn-ghost btn-block">See programs &amp; camps</a>
+        </div>
+
+        <div class="card side-card reveal">
+          <h3>First time here?</h3>
+          <p class="text-muted">Complete the survey and we'll be in touch to get you started.</p>
+          <a href="/new-athlete" class="btn btn-block">New Athlete Survey</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<!-- Calendly widget assets load only once a real scheduler is connected. -->
+{site.calendlyReady && (
+  <Fragment>
+    <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css" />
+    <script is:inline async src="https://assets.calendly.com/assets/external/widget.js"></script>
+  </Fragment>
+)}
+
+<style>
+  .book-wrap { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; align-items: start; }
+  .scheduler { padding: 1rem; }
+  .scheduler-help { font-size: 0.88rem; color: var(--text-muted); margin: 0.8rem 0.5rem 0.3rem; }
+  .book-panel { padding: clamp(2rem, 5vw, 3.5rem); text-align: center; }
+  .book-panel .reticle { width: 1.4rem; height: 1.4rem; margin-bottom: 1rem; }
+  .book-panel h2 { margin: 0 0 0.6rem; }
+  .book-panel .text-muted { max-width: 46ch; margin-inline: auto; }
+  .panel-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin: 1.6rem 0 1rem; }
+  .panel-note { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
+  .side-card { padding: 1.6rem; margin-bottom: 1.5rem; }
+  .side-card h3 { margin: 0 0 0.6rem; font-size: 1.2rem; }
+  .policy { font-size: 0.9rem; }
+  .rate-list { list-style: none; display: grid; gap: 0.8rem; margin-top: 0.5rem; }
+  .rate-list li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.8rem 0; border-top: 1px solid var(--line-soft); }
+  .rate-list li:first-child { border-top: 0; }
+  .rate-list strong { display: block; font-family: var(--font-display); }
+  .rate-list span { font-size: 0.85rem; color: var(--text-muted); }
+  .rate { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; color: var(--gold) !important; }
+  @media (max-width: 860px) { .book-wrap { grid-template-columns: 1fr; } }
+</style>

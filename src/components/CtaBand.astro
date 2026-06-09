@@ -1,0 +1,58 @@
+---
+interface Props {
+  heading?: string;
+  text?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+const {
+  heading = 'Ready to train at the elite level?',
+  text = 'Book a lesson with an Olympic coach and start closing the gap between where you are and where you want to be.',
+  primaryLabel = 'Book a Lesson',
+  primaryHref = '/book',
+  secondaryLabel = 'New Athlete Survey',
+  secondaryHref = '/new-athlete',
+} = Astro.props;
+---
+<section class="cta-band">
+  <div class="container cta-inner reveal">
+    <div class="cta-reticle" aria-hidden="true"></div>
+    <h2>{heading}</h2>
+    <p class="lead">{text}</p>
+    <div class="cta-actions">
+      <a href={primaryHref} class="btn btn-lg">{primaryLabel}</a>
+      {secondaryLabel && <a href={secondaryHref} class="btn btn-ghost btn-lg">{secondaryLabel}</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(700px 360px at 50% -30%, rgba(47, 123, 246, 0.22), transparent 60%),
+      var(--surface-1);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  }
+  .cta-inner { max-width: 720px; margin-inline: auto; text-align: center; position: relative; }
+  .cta-reticle {
+    width: 60px; height: 60px;
+    margin: 0 auto 1.5rem;
+    border: 2px solid var(--shot);
+    border-radius: 50%;
+    position: relative;
+  }
+  .cta-reticle::before, .cta-reticle::after {
+    content: '';
+    position: absolute;
+    background: var(--shot);
+  }
+  .cta-reticle::before { left: 50%; top: -10px; bottom: -10px; width: 2px; transform: translateX(-50%); }
+  .cta-reticle::after { top: 50%; left: -10px; right: -10px; height: 2px; transform: translateY(-50%); }
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.8rem; }
+</style>

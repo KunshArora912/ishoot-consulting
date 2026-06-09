@@ -1,0 +1,64 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { programs } from '../../data/site.js';
+---
+
+<Layout
+  title="Programs & Camps"
+  description="Training camps, clinics, competition travel coaching, and certified Walther gunsmithing from iShoot Consulting."
+>
+  <section class="page-hero">
+    <div class="container narrow">
+      <p class="eyebrow">Coaching</p>
+      <h1>Programs, camps &amp; specialty services</h1>
+      <p class="lead">
+        Intensive camps, traveling clinics, on-the-line competition support, and certified
+        gunsmithing. Spaces are limited — reach out early to secure coaching and range time.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="prog-grid">
+        {programs.map((p) => (
+          <article class="prog-card reveal">
+            <div class="prog-head">
+              <h2>{p.title}</h2>
+              <span class="pill">{p.pricing}</span>
+            </div>
+            <ul class="prog-meta">
+              <li><span>Location</span>{p.location}</li>
+              <li><span>When</span>{p.dates}</li>
+              <li><span>For</span>{p.audience}</li>
+            </ul>
+            <p>{p.body}</p>
+            <a href="/book" class="btn btn-ghost">Reserve / ask about this</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Not sure which program fits?"
+    text="Tell us your discipline, level, and goals and we'll point you to the right camp, clinic, or coaching track."
+    primaryLabel="Contact us"
+    primaryHref="/contact"
+    secondaryLabel="Book a lesson"
+    secondaryHref="/book"
+  />
+</Layout>
+
+<style>
+  .prog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1.5rem; }
+  .prog-card { background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .prog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+  .prog-head h2 { margin: 0; font-size: 1.5rem; }
+  .prog-meta { list-style: none; display: grid; gap: 0.5rem; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); padding: 1rem 0; }
+  .prog-meta li { display: grid; grid-template-columns: 90px 1fr; gap: 0.5rem; font-size: 0.92rem; color: var(--text-muted); }
+  .prog-meta span { font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); padding-top: 0.15rem; }
+  .prog-card p { color: var(--text-muted); margin: 0; flex: 1; }
+  .prog-card .btn { align-self: flex-start; }
+</style>

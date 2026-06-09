@@ -1,0 +1,166 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, forms } from '../data/site.js';
+---
+
+<Layout
+  title="New Athlete Survey"
+  description="New to iShoot Consulting? Complete the new athlete survey so we can match you with the right coach and build your plan."
+>
+  <section class="page-hero">
+    <div class="container narrow">
+      <p class="eyebrow">Start here</p>
+      <h1>New Athlete Survey</h1>
+      <p class="lead">
+        Welcome! Tell us a bit about the athlete and your goals. We'll review your responses and
+        reach out to match you with the right coach and get your first session on the calendar.
+      </p>
+      <p class="policy-note"><span class="reticle"></span> All athletes participate in at least 2 lessons a month.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <form class="card survey" action={site.formspreeSurvey} method="POST">
+        <div class="grid-2 fields">
+          <label class="field">
+            <span>Athlete name <em>*</em></span>
+            <input type="text" name="athlete_name" required autocomplete="name" />
+          </label>
+          <label class="field">
+            <span>Athlete age <em>*</em></span>
+            <input type="number" name="athlete_age" min="5" max="99" required />
+          </label>
+          <label class="field">
+            <span>Parent / guardian (if under 18)</span>
+            <input type="text" name="guardian_name" autocomplete="name" />
+          </label>
+          <label class="field">
+            <span>Email <em>*</em></span>
+            <input type="email" name="email" required autocomplete="email" />
+          </label>
+          <label class="field">
+            <span>Phone <em>*</em></span>
+            <input type="tel" name="phone" required autocomplete="tel" />
+          </label>
+          <label class="field">
+            <span>Location (city, state)</span>
+            <input type="text" name="location" />
+          </label>
+          <label class="field">
+            <span>Primary discipline <em>*</em></span>
+            <select name="discipline" required>
+              <option value="">Select…</option>
+              <option>Air Rifle</option>
+              <option>Smallbore / 3-Position</option>
+              <option>Both Air Rifle &amp; Smallbore</option>
+              <option>Pistol</option>
+              <option>Not sure yet</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Experience level <em>*</em></span>
+            <select name="experience" required>
+              <option value="">Select…</option>
+              <option>Brand new</option>
+              <option>Beginner (under 1 year)</option>
+              <option>Intermediate (club / regional)</option>
+              <option>Advanced (state / national)</option>
+              <option>Elite (national team / collegiate)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Coaching format <em>*</em></span>
+            <select name="format" required>
+              <option value="">Select…</option>
+              <option>Online</option>
+              <option>In person</option>
+              <option>Either / not sure</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Do you own a SCATT trainer?</span>
+            <select name="scatt">
+              <option value="">Select…</option>
+              <option>Yes</option>
+              <option>No</option>
+              <option>Looking to buy one</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field full">
+          <span>Current equipment (rifle, suit, sights)</span>
+          <textarea name="equipment" rows="2"></textarea>
+        </label>
+        <label class="field full">
+          <span>What are your goals? <em>*</em></span>
+          <textarea name="goals" rows="4" required placeholder="e.g. make my high school team, earn an NCAA scholarship, qualify for Junior Olympics…"></textarea>
+        </label>
+        <label class="field full">
+          <span>How did you hear about us?</span>
+          <input type="text" name="referral" />
+        </label>
+
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+        <input type="hidden" name="_subject" value="New Athlete Survey submission" />
+
+        <div class="survey-foot">
+          <button type="submit" class="btn btn-lg">Submit survey</button>
+          <p class="text-muted">Prefer email? Write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FORMS / DOCS -->
+  <section class="section bg-surface">
+    <div class="container narrow">
+      <div class="center"><p class="eyebrow">Forms &amp; resources</p><h2>Helpful documents</h2></div>
+      <p class="center text-muted">Forms that may come in handy during your work with iShoot Consulting.</p>
+      <ul class="doc-list">
+        {forms.map((f) => (
+          <li class="doc card">
+            <div>
+              <h3>{f.name}</h3>
+              <p class="text-muted">{f.desc}</p>
+            </div>
+            <a class="btn btn-ghost" href={`mailto:${site.email}?subject=${encodeURIComponent('Request: ' + f.name)}`}>Request</a>
+          </li>
+        ))}
+      </ul>
+      <p class="center text-muted doc-note">Downloadable copies of these forms will be linked here once uploaded.</p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .policy-note { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 0.55rem 1.1rem; font-size: 0.9rem; color: var(--text-muted); margin-top: 0.5rem; }
+  .survey { padding: clamp(1.5rem, 4vw, 2.5rem); }
+  .fields { gap: 1.2rem; }
+  .field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .field.full { margin-top: 1.2rem; }
+  .field > span { font-family: var(--font-display); font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
+  .field em { color: var(--shot); font-style: normal; }
+  input, select, textarea {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  textarea { resize: vertical; }
+  .survey-foot { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; margin-top: 1.6rem; }
+  .survey-foot p { margin: 0; font-size: 0.9rem; }
+
+  .doc-list { list-style: none; display: grid; gap: 1rem; margin-top: 2rem; }
+  .doc { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.3rem 1.5rem; }
+  .doc h3 { margin: 0 0 0.2rem; font-size: 1.1rem; }
+  .doc p { margin: 0; font-size: 0.9rem; }
+  .doc-note { margin-top: 1.2rem; font-size: 0.85rem; }
+</style>

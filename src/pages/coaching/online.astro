@@ -1,0 +1,80 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const points = [
+  { t: 'Live video on Webex', d: 'Sessions run on Webex. We use video to see your positions and may ask for multiple angles or photos so we can help you efficiently.' },
+  { t: 'SCATT trace analysis', d: 'We use SCATT Shooter Trainers for an inside look at your processes and shots. Don’t have one? We can make do — and we sell them if you want one.' },
+  { t: 'Train anywhere', d: 'Electronic targets and exact distances are not mandatory. You can train anywhere — even your living room. Our techniques translate from dry fire to live shooting.' },
+  { t: 'Your agenda', d: 'Work any position you choose and bring your own questions. We evaluate balance, consistent positioning, and tension every time, and build effective processes for every scenario.' },
+];
+---
+
+<Layout
+  title="Online Coaching"
+  description="iShoot Consulting's most popular option: one-on-one online rifle coaching using Webex and SCATT trace analysis, from anywhere, on a flexible schedule."
+>
+  <section class="page-hero">
+    <div class="container narrow">
+      <p class="eyebrow">Coaching · Most popular</p>
+      <h1>Online Personal Coaching</h1>
+      <p class="lead">
+        We are so excited that you are considering joining forces with iShoot Consulting. Our
+        personalized online coaching is our most popular option — and with so many ways to adapt
+        to your own goals, it is hard to go wrong.
+      </p>
+      <div class="hero-actions">
+        <a href="/book" class="btn btn-lg">Book an online session</a>
+        <a href="/shotanalyzer" class="btn btn-ghost btn-lg">See SCATT &amp; ShotAnalyzer</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="oc-wrap">
+        <div class="oc-media reveal">
+          <img src="/images/service-online.jpg" alt="Online rifle coaching session" width="700" height="520" loading="lazy" />
+        </div>
+        <div class="oc-copy reveal">
+          <p class="eyebrow">What sessions look like</p>
+          <h2>Each session is different — but the standard never moves</h2>
+          <p class="text-muted">
+            There are some core concepts we uphold every time. Here's how a typical session runs.
+          </p>
+        </div>
+      </div>
+
+      <ul class="oc-points">
+        {points.map((p, i) => (
+          <li class="reveal">
+            <span class="oc-num">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{p.t}</h3>
+              <p>{p.d}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Start coaching from anywhere"
+    text="Book your first online session and put a two-time Olympian's eye on your positions this week."
+    secondaryLabel="Talk to us first"
+    secondaryHref="/contact"
+  />
+</Layout>
+
+<style>
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.8rem; }
+  .oc-wrap { display: grid; grid-template-columns: 0.9fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; margin-bottom: 3rem; }
+  .oc-media img { width: 100%; border-radius: var(--radius-lg); border: 1px solid var(--line); aspect-ratio: 4 / 3; object-fit: cover; }
+  .oc-points { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+  .oc-points li { display: flex; gap: 1rem; background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
+  .oc-num { font-family: var(--font-display); font-weight: 700; color: var(--accent-hover); font-size: 1.1rem; }
+  .oc-points h3 { margin: 0 0 0.3rem; font-size: 1.12rem; }
+  .oc-points p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+  @media (max-width: 760px) { .oc-wrap { grid-template-columns: 1fr; } }
+</style>

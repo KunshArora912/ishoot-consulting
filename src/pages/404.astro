@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page not found" noindex={true}>
+  <section class="nf">
+    <div class="container narrow center">
+      <div class="nf-reticle" aria-hidden="true"></div>
+      <p class="eyebrow">Error 404</p>
+      <h1>That shot missed the target.</h1>
+      <p class="lead">The page you're looking for doesn't exist or has moved. Let's get you back on the line.</p>
+      <div class="nf-actions">
+        <a href="/" class="btn btn-lg">Back to home</a>
+        <a href="/coaching" class="btn btn-ghost btn-lg">Explore coaching</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .nf { min-height: 72vh; display: flex; align-items: center; padding-top: var(--header-h); }
+  .nf-reticle { width: 64px; height: 64px; margin: 0 auto 1.5rem; border: 2px solid var(--shot); border-radius: 50%; position: relative; }
+  .nf-reticle::before, .nf-reticle::after { content: ''; position: absolute; background: var(--shot); }
+  .nf-reticle::before { left: 50%; top: -12px; bottom: -12px; width: 2px; transform: translateX(-50%); }
+  .nf-reticle::after { top: 50%; left: -12px; right: -12px; height: 2px; transform: translateY(-50%); }
+  .nf-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.8rem; }
+</style>

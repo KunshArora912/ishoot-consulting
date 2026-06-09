@@ -1,0 +1,108 @@
+---
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/600.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site.js';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = site.description,
+  image = '/images/jayme-03.jpg',
+  noindex = false,
+} = Astro.props;
+
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.domain).href;
+const ogImage = new URL(image, Astro.site ?? site.domain).href;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'SportsActivityLocation'],
+  name: site.name,
+  legalName: site.legalName,
+  description: site.description,
+  url: site.domain,
+  email: site.email,
+  telephone: site.phone,
+  image: ogImage,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '2430 Vanderbilt Beach Road',
+    addressLocality: 'Naples',
+    addressRegion: 'FL',
+    addressCountry: 'US',
+  },
+  sameAs: [site.social.facebook, site.social.instagram],
+  founder: {
+    '@type': 'Person',
+    name: 'Jayme Shipley',
+    jobTitle: 'Head Coach',
+    description: 'Two-time Olympian for USA Shooting (1996, 2000) and Olympic rifle coach.',
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <meta name="theme-color" content="#0b0f1a" />
+    <link rel="icon" type="image/jpeg" href="/images/logo-dots.jpg" />
+    <link rel="apple-touch-icon" href="/images/logo-dots.jpg" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <style is:global>
+      .skip-link {
+        position: absolute;
+        left: -999px;
+        top: 0;
+        z-index: 200;
+        background: var(--accent);
+        color: #fff;
+        padding: 0.7rem 1.1rem;
+        border-radius: 0 0 8px 0;
+        font-family: var(--font-display);
+      }
+      .skip-link:focus { left: 0; color: #fff; }
+    </style>
+  </body>
+</html>
