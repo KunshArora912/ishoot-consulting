@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { site, stats, services, jaymeBio } from '../data/site.js';
+import { site, stats, services, jaymeBio, testimonials, upcomingEvents } from '../data/site.js';
 ---
 
 <Layout
@@ -129,6 +129,57 @@ import { site, stats, services, jaymeBio } from '../data/site.js';
     </div>
   </section>
 
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="container">
+      <div class="center reveal">
+        <p class="eyebrow">In their words</p>
+        <h2>Athletes and families who train with us</h2>
+      </div>
+      <div class="grid grid-3 quote-grid">
+        {testimonials.map((t) => (
+          <figure class="quote card reveal">
+            <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+            <blockquote>{t.quote}</blockquote>
+            <figcaption>
+              <span class="q-name">{t.name}</span>
+              <span class="q-role">{t.role}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- UPCOMING EVENTS -->
+  <section class="section bg-gradient">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">On the calendar</p>
+          <h2>Upcoming camps &amp; clinics</h2>
+        </div>
+        <a href="/coaching/programs" class="btn btn-ghost">All programs</a>
+      </div>
+      <div class="events">
+        {upcomingEvents.map((e) => (
+          <a href={e.href} class="event reveal">
+            <div class="event-date">
+              <span class="e-month">{e.month}</span>
+              <span class="e-day">{e.day}</span>
+              <span class="e-year">{e.year}</span>
+            </div>
+            <div class="event-body">
+              <h3>{e.title}</h3>
+              <p>{e.place}</p>
+            </div>
+            <span class="event-go" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <CtaBand />
 </Layout>
 
@@ -239,6 +290,39 @@ import { site, stats, services, jaymeBio } from '../data/site.js';
   .jayme-badge strong { display: block; font-family: var(--font-display); }
   .jayme-badge span { font-size: 0.8rem; color: var(--text-muted); }
   .jayme-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+
+  /* TESTIMONIALS */
+  .quote-grid { margin-top: 2.5rem; }
+  .quote { padding: 2rem 1.8rem; display: flex; flex-direction: column; position: relative; }
+  .quote:hover { transform: translateY(-4px); }
+  .quote-mark { font-family: var(--font-display); font-size: 4rem; line-height: 0.6; color: var(--accent); opacity: 0.35; margin-bottom: 0.5rem; }
+  .quote blockquote { margin: 0 0 1.3rem; font-size: 1.02rem; color: var(--text); flex: 1; }
+  .quote figcaption { display: flex; flex-direction: column; border-top: 1px solid var(--line-soft); padding-top: 1rem; }
+  .q-name { font-family: var(--font-display); font-weight: 600; }
+  .q-role { font-size: 0.85rem; color: var(--text-muted); }
+
+  /* EVENTS */
+  .events { display: grid; gap: 1rem; }
+  .event {
+    display: flex; align-items: center; gap: 1.5rem;
+    background: var(--surface-1); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 1.2rem 1.5rem; color: var(--text);
+    transition: border-color 0.25s var(--ease), transform 0.25s var(--ease), background 0.25s var(--ease);
+  }
+  .event:hover { border-color: var(--accent); transform: translateX(4px); color: var(--text); }
+  .event-date {
+    display: grid; place-items: center; flex: none;
+    width: 76px; padding: 0.6rem 0; border-radius: 10px;
+    background: var(--surface-2); border: 1px solid var(--line);
+    line-height: 1.1; text-align: center;
+  }
+  .e-month { font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.12em; color: var(--shot); }
+  .e-day { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; }
+  .e-year { font-size: 0.72rem; color: var(--text-muted); }
+  .event-body { flex: 1; }
+  .event-body h3 { margin: 0 0 0.2rem; font-size: 1.15rem; }
+  .event-body p { margin: 0; color: var(--text-muted); font-size: 0.92rem; }
+  .event-go { font-family: var(--font-display); font-size: 1.4rem; color: var(--accent-hover); }
 
   @media (max-width: 860px) {
     .value-wrap { grid-template-columns: 1fr; }

@@ -304,6 +304,39 @@ export const faqs = [
   },
 ];
 
+// PLACEHOLDER testimonials for the feedback draft — Jayme should replace these
+// with real athlete quotes (name, role, and a specific result convert best).
+// They are intentionally generic and make no unverifiable claims.
+export const testimonials = [
+  {
+    quote:
+      'Working with Jayme changed how I think about every shot. My positions are more consistent than they have ever been, and I finally understand the process behind a good performance.',
+    name: 'Athlete testimonial',
+    role: 'Collegiate rifle athlete',
+    placeholder: true,
+  },
+  {
+    quote:
+      'The online sessions fit around school and travel, and the SCATT feedback makes it feel like my coach is right there on the line with me. The improvement has been night and day.',
+    name: 'Athlete testimonial',
+    role: 'Junior air rifle competitor',
+    placeholder: true,
+  },
+  {
+    quote:
+      'As a parent, what stood out was the structure and the goal of getting our daughter recruited. The whole team genuinely wants every athlete to succeed.',
+    name: 'Parent testimonial',
+    role: 'Parent of a junior athlete',
+    placeholder: true,
+  },
+];
+
+// Upcoming events — real dates carried over from the existing site's programs.
+export const upcomingEvents = [
+  { month: 'JUL', day: '6–11', year: '2026', title: 'Pre-CMP Nationals Training Camp', place: 'Camp Perry, Ohio', href: '/coaching/programs' },
+  { month: 'AUG', day: '2–8', year: '2026', title: 'iShoot / West Point Clinic', place: 'CMP South — Anniston/Talladega, AL', href: '/coaching/programs' },
+];
+
 export const forms = [
   { name: 'New Athlete Information Form', desc: 'Complete before your first session — send with your inquiry email or fill out in session with your coach.' },
   { name: 'NIL Contract / Photo Release Waiver', desc: 'Name, image and likeness and photo release agreement.' },

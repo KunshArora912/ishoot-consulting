@@ -94,7 +94,13 @@ const gallery = Array.from({ length: jaymeBio.galleryCount }, (_, i) =>
 
   .gallery { columns: 4 220px; column-gap: 1rem; }
   .gallery-item { margin: 0 0 1rem; break-inside: avoid; }
-  .gallery-item img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+  .gallery-item img {
+    width: 100%; height: auto;
+    border-radius: var(--radius); border: 1px solid var(--line);
+    filter: contrast(1.04) saturate(1.05) brightness(0.98);
+    transition: filter 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .gallery-item:hover img { filter: none; transform: scale(1.02); }
 
   @media (max-width: 760px) {
     .about-hero { grid-template-columns: 1fr; }
